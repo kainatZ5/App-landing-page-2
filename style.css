@@ -1,0 +1,55 @@
+// GPA Calculator
+document.getElementById('calculate-btn').addEventListener('click', calculateGPA);
+
+function calculateGPA(e) {
+    e.preventDefault();
+    
+    const grades = document.getElementById('grades').value.split(',').map(g => g.trim().toUpperCase());
+    const credits = document.getElementById('credits').value.split(',').map(c => parseInt(c.trim()));
+    
+    const gradePoints = { 'A': 4, 'B': 3, 'C': 2, 'D': 1, 'F': 0 };
+    
+    if (grades.length !== credits.length) {
+        document.getElementById('result').textContent = "Error: Grades and Credits count must match.";
+        return;
+    }
+
+    let totalPoints = 0;
+    let totalCredits = 0;
+
+    for (let i = 0; i < grades.length; i++) {
+        const grade = grades[i];
+        const credit = credits[i];
+        
+        if (!(grade in gradePoints) || isNaN(credit)) {
+            document.getElementById('result').textContent = "Error: Invalid grade or credit value.";
+            return;
+        }
+
+        totalPoints += gradePoints[grade] * credit;
+        totalCredits += credit;
+    }
+
+    const gpa = totalPoints / totalCredits;
+    document.getElementById('result').textContent = Your GPA is: ${gpa.toFixed(2)};
+}
+
+// Study Planner
+document.getElementById('plan-btn').addEventListener('click', createPlan);
+
+function createPlan(e) {
+    e.preventDefault();
+    
+    const tasks = document.getElementById('tasks').value
+        .split('\n')
+        .map(t => t.trim())
+        .filter(t => t.length > 0); // Remove empty lines
+
+    if (tasks.length === 0) {
+        document.getElementById('plan-result').textContent = "Please enter at least one task.";
+        return;
+    }
+
+    const plan = tasks.map((task, index) => Task ${index + 1}: ${task}).join('\n');
+    document.getElementById('plan-result').textContent = plan;
+}
